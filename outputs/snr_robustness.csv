@@ -1,0 +1,7 @@
+snr_db,denoised,pipeline,roc_auc,f1
+20.0,False,Raw Noisy,0.6297,0.5985
+20.0,True,AfroVoice-Cog Denoised,0.6261,0.5985
+10.0,False,Raw Noisy,0.5,0.5455
+10.0,True,AfroVoice-Cog Denoised,0.5,0.5455
+5.0,False,Raw Noisy,0.5,0.5455
+5.0,True,AfroVoice-Cog Denoised,0.5,0.5455
