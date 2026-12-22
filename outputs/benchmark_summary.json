@@ -1,0 +1,130 @@
+{
+  "dataset": "Synthetic prosody cohort (N=120)",
+  "note": "DementiaBank/ADReSSo requires TalkBank login; use `afrovoice-cog train --data-dir` for real audio.",
+  "n_features": 36,
+  "cv_results": [
+    {
+      "name": "SVM (RBF)",
+      "roc_auc": 1.0,
+      "accuracy": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0
+    },
+    {
+      "name": "SVM (Linear)",
+      "roc_auc": 1.0,
+      "accuracy": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0
+    },
+    {
+      "name": "XGBoost",
+      "roc_auc": 1.0,
+      "accuracy": 0.9833,
+      "sensitivity": 1.0,
+      "specificity": 0.9667,
+      "f1": 0.9836
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "duration_s",
+      "importance": 0.0
+    },
+    {
+      "feature": "phonation_ratio",
+      "importance": 0.0
+    },
+    {
+      "feature": "pause_to_speech_ratio",
+      "importance": 0.0
+    },
+    {
+      "feature": "pause_count_per_min",
+      "importance": 0.0
+    },
+    {
+      "feature": "pause_mean_s",
+      "importance": 0.0
+    },
+    {
+      "feature": "pause_sd_s",
+      "importance": 0.0
+    },
+    {
+      "feature": "pause_max_s",
+      "importance": 0.0
+    },
+    {
+      "feature": "voiced_seg_mean_s",
+      "importance": 0.0
+    }
+  ],
+  "snr_robustness": [
+    {
+      "snr_db": 20.0,
+      "denoised": false,
+      "pipeline": "Raw Noisy",
+      "roc_auc": 0.6297,
+      "f1": 0.5985
+    },
+    {
+      "snr_db": 20.0,
+      "denoised": true,
+      "pipeline": "AfroVoice-Cog Denoised",
+      "roc_auc": 0.6261,
+      "f1": 0.5985
+    },
+    {
+      "snr_db": 10.0,
+      "denoised": false,
+      "pipeline": "Raw Noisy",
+      "roc_auc": 0.5,
+      "f1": 0.5455
+    },
+    {
+      "snr_db": 10.0,
+      "denoised": true,
+      "pipeline": "AfroVoice-Cog Denoised",
+      "roc_auc": 0.5,
+      "f1": 0.5455
+    },
+    {
+      "snr_db": 5.0,
+      "denoised": false,
+      "pipeline": "Raw Noisy",
+      "roc_auc": 0.5,
+      "f1": 0.5455
+    },
+    {
+      "snr_db": 5.0,
+      "denoised": true,
+      "pipeline": "AfroVoice-Cog Denoised",
+      "roc_auc": 0.5,
+      "f1": 0.5455
+    }
+  ],
+  "provenance": {
+    "is_synthetic": true,
+    "n_subjects": 120,
+    "seed": 42,
+    "cohort_description": "Physiologically grounded synthetic prosody cohort (50% Control, 50% Early Cognitive Impairment); not real ADReSSo/clinical speech.",
+    "disclaimer": "Research proof-of-concept only. Not a clinical diagnostic device."
+  },
+  "health_guidance_scope": {
+    "status": "scoped_offline_audio_prototype",
+    "google_health_api_applicable": false,
+    "android_health_connect_applicable": false,
+    "rationale": "AfroVoice-Cog remains scoped as an offline Python audio-prosody research pipeline and standalone HTML screening prototype. Google Health API covers wearable/Fitbit-synced wellness data types and provides no raw speech waveforms or acoustic prosodic biomarkers. Android Health Connect is an Android on-device Kotlin/Jetpack IPC SDK for wellness records and experimental FHIR R4 MedicalRecords; if later deployed inside an ethics-approved Android clinical app, derived non-audio screening summaries (e.g., IDEA score or acoustic risk score) could optionally map to downstream FHIR R4 Observation records.",
+    "references": [
+      "https://developers.google.com/health",
+      "https://developers.google.com/health/data-types",
+      "https://developer.android.com/health-and-fitness/health-connect",
+      "https://developer.android.com/health-and-fitness/health-connect/data-types",
+      "https://developer.android.com/health-and-fitness/health-connect/architecture",
+      "https://developer.android.com/health-and-fitness/health-connect/medical-records"
+    ]
+  }
+}
